@@ -65,10 +65,39 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .university-logos {
+            display: flex;
+            gap: 8px;
+        }
+
+        .logo-placeholder {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            overflow: hidden;
         }
 
         .brand-area h1 {
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             font-weight: 900;
             color: var(--primary);
             letter-spacing: 1px;
@@ -80,7 +109,6 @@
             margin-top: 2px;
         }
 
-        /* Modern Dark/Light Mode Switcher */
         .mode-switch {
             background: var(--bg-color);
             border: 1px solid var(--border);
@@ -142,7 +170,6 @@
             gap: 8px;
         }
 
-        /* Grid for Subjects & Sections */
         .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -187,11 +214,15 @@
             background: var(--primary-hover);
         }
 
-        .action-btn.secondary {
-            background: var(--bg-color);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            box-shadow: none;
+        /* زر العودة بلون مميز مختلف */
+        .action-btn.back-btn {
+            background: #f59e0b;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .action-btn.back-btn:hover {
+            background: #d97706;
         }
 
         /* Floating Support Button */
@@ -281,11 +312,11 @@
     <div class="modal-overlay" id="supportModal">
         <div class="modal-card">
             <h3>بلغ عن مشكلة أو استفسار</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">الرسالة هتوصل لـ 𝐄𝐥𝐙𝐨𝐳 مباشرة.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">الرسالة هتوصل لـ 𝐄𝐥𝐙𝐨𝐳 بخط عريض ومعها وقت الشكوى.</p>
             <input type="text" id="studentName" class="modal-input" placeholder="اسمك الكريم...">
             <textarea id="studentIssue" class="modal-input" rows="4" placeholder="اكتب المشكلة أو الملاحظة هنا..."></textarea>
             <div style="display: flex; gap: 10px;">
-                <button class="action-btn secondary" onclick="closeSupportModal()" style="flex:1;">إلغاء</button>
+                <button class="action-btn back-btn" onclick="closeSupportModal()" style="flex:1;">إلغاء</button>
                 <button class="action-btn" onclick="sendToWhatsApp()" style="flex:1;">إرسال 🚀</button>
             </div>
         </div>
@@ -294,9 +325,15 @@
     <div class="container">
         <!-- Header Card -->
         <div class="header-card">
-            <div class="brand-area">
-                <h1>⚡ 𝐄𝐥𝐙𝐨𝐳 Portal</h1>
-                <p>المنصة الهندسية المتكاملة | إعداد: Zizo Alshora</p>
+            <div class="brand-container">
+                <div class="university-logos">
+                    <div class="logo-placeholder" title="شعار الجامعة">جامعة</div>
+                    <div class="logo-placeholder" title="شعار الكلية">هندسة</div>
+                </div>
+                <div class="brand-area">
+                    <h1>🏛️ 𝐄𝐥𝐙𝐨𝐳 Portal</h1>
+                    <p>المنصة الهندسية المتكاملة | إعداد: Zizo Alshora</p>
+                </div>
             </div>
             <button class="mode-switch" id="modeSwitch" onclick="toggleTheme()">
                 <span id="modeIcon">🌙</span> <span id="modeText">الوضع الليلي</span>
@@ -305,62 +342,172 @@
 
         <!-- Blessing Banner -->
         <div class="blessing-card">
-            <div class="prophet">صلى الله عليه وسلم 🤍</div>
+            <div class="prophet">صلي علي سيدنا محمد ﷺ 🤍</div>
             <div class="ayah">﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</div>
         </div>
 
-        <!-- Screen 1: Choose Subject -->
-        <div class="main-card" id="subjects-screen">
-            <div class="section-title">📚 اختر المادة الدراسية:</div>
-            <div class="grid-container" id="subjects-grid">
-                <!-- Subjects will be injected dynamically -->
+        <!-- Screen 1: Main Categories -->
+        <div class="main-card" id="main-screen">
+            <div class="section-title">🎯 اختر القسم الرئيسي:</div>
+            <div class="grid-container">
+                <div class="grid-item" onclick="selectMainCategory('academic')">📚 الدراسة الأكاديمية</div>
+                <div class="grid-item" onclick="selectMainCategory('courses')">🛠️ الكورسات الهندسية</div>
             </div>
         </div>
 
-        <!-- Screen 2: Choose Category (Lectures, Quizzes, etc.) -->
+        <!-- Screen 2: Select Level -->
+        <div class="main-card hidden" id="level-screen">
+            <div class="section-title">🎓 اختر المستوى الدراسي:</div>
+            <div class="grid-container" id="levels-grid"></div>
+            <button class="action-btn back-btn" onclick="backToMain()">← العودة للرئيسية</button>
+        </div>
+
+        <!-- Screen 3: Select Term -->
+        <div class="main-card hidden" id="term-screen">
+            <div id="selected-level-title" style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 10px;">المستوى</div>
+            <div class="section-title">📅 اختر الترم:</div>
+            <div class="grid-container">
+                <div class="grid-item" onclick="selectTerm('الترم الأول')">الترم الأول</div>
+                <div class="grid-item" onclick="selectTerm('الترم الثاني')">الترم الثاني</div>
+            </div>
+            <button class="action-btn back-btn" onclick="backToLevels()">← عودة للمستويات</button>
+        </div>
+
+        <!-- Screen 4: Select Subject -->
+        <div class="main-card hidden" id="subjects-screen">
+            <div id="selected-path-title" style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 10px;">مسار الدراسة</div>
+            <div class="section-title">📚 اختر المادة الدراسية:</div>
+            <div class="grid-container" id="subjects-grid"></div>
+            <button class="action-btn back-btn" onclick="backToTerms()">← عودة للترمات</button>
+        </div>
+
+        <!-- Screen 4-B: Select Engineering Course -->
+        <div class="main-card hidden" id="courses-screen">
+            <div class="section-title">🛠️ اختر الكورس الهندسي المطلوب:</div>
+            <div class="grid-container" id="courses-grid"></div>
+            <button class="action-btn back-btn" onclick="backToMain()">← العودة للرئيسية</button>
+        </div>
+
+        <!-- Screen 5: Academic Categories (Lectures, YouTube, Quizzes, Exams, Sheets) -->
         <div class="main-card hidden" id="categories-screen">
-            <div id="selected-subject-title" style="font-size: 1.3rem; font-weight: 900; color: var(--primary); margin-bottom: 20px;">اسم المادة</div>
+            <div id="selected-item-title" style="font-size: 1.3rem; font-weight: 900; color: var(--primary); margin-bottom: 20px;">العنوان</div>
             <div class="section-title">اختر القسم المطلوب:</div>
             <div class="grid-container">
-                <div class="grid-item" onclick="selectCategory('lectures')">📖 المحاضرات والشروحات</div>
-                <div class="grid-item" onclick="selectCategory('quizzes')">⚡ الكويزات التفاعلية</div>
-                <div class="grid-item" onclick="selectCategory('exams')">📋 الامتحانات القديمة</div>
-                <div class="grid-item" onclick="selectCategory('sheets')">📝 حلول الشيتات</div>
+                <div class="grid-item" onclick="openContent('lectures')">📖 المحاضرات والشروحات</div>
+                <div class="grid-item" onclick="openContent('youtube')">📺 شروحات اليوتيوب</div>
+                <div class="grid-item" onclick="openContent('quizzes')">⚡ الكويزات التفاعلية</div>
+                <div class="grid-item" onclick="openContent('exams')">📋 الامتحانات القديمة</div>
+                <div class="grid-item" onclick="openContent('sheets')">📝 حلول الشيتات</div>
             </div>
-            <button class="action-btn secondary" onclick="backToSubjects()">← العودة للمواد</button>
+            <button class="action-btn back-btn" onclick="backToSubjectsScreen()">← العودة للمواد</button>
         </div>
 
-        <!-- Screen 3: Content View (Placeholder for specific section items) -->
-        <div class="main-card hidden" id="content-screen">
-            <div id="content-header-title" style="font-size: 1.2rem; font-weight: 900; color: var(--primary); margin-bottom: 15px;">عنوان القسم</div>
-            <div id="content-body" style="margin-bottom: 20px; color: var(--text-muted);">
-                جاري إقرار المحتوى الخاص بهذا القسم...
+        <!-- Screen 5-B: Direct Course Content (Without Quizzes/Lectures split) -->
+        <div class="main-card hidden" id="course-content-screen">
+            <div id="course-header-title" style="font-size: 1.3rem; font-weight: 900; color: var(--primary); margin-bottom: 15px;">عنوان الكورس</div>
+            <div style="background: var(--bg-color); border: 1px solid var(--border); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                <p style="margin-bottom: 10px; color: var(--text-muted);">محتويات و文件的 الكورسات الخاصة بـ <strong id="course-name-text"></strong>:</p>
+                <a href="#" target="_blank" style="display:inline-block; background:var(--primary); color:#fff; padding:10px 15px; border-radius:8px; text-decoration:none; font-weight:700;">تحميل محتوى الكورس / الفيديوهات 📁</a>
             </div>
-            <button class="action-btn secondary" onclick="backToCategories()">← عودة للأقسام</button>
+            <button class="action-btn back-btn" onclick="backToCoursesScreen()">← عودة للكورسات</button>
+        </div>
+
+        <!-- Screen 6: Final Academic Content View -->
+        <div class="main-card hidden" id="content-screen">
+            <div id="content-header-title" style="font-size: 1.2rem; font-weight: 900; color: var(--primary); margin-bottom: 15px;">عنوان المحتوى</div>
+            <div id="content-body" style="margin-bottom: 20px; color: var(--text-muted);">
+                جاري إقرار المحتوى...
+            </div>
+            <button class="action-btn back-btn" onclick="backToCategories()">← عودة للأقسام</button>
         </div>
     </div>
 
     <script>
-        // الـ 6 مواد الدراسية
-        const subjects = [
-            " (Technical Reports)",
-            " (Stress Analysis in Structures)",
-            " (Engineering Surveying 2)",
-            " (Fundamentals of Project Management)",
-            " (Concrete Technology & Quality Control)",
-            " (Design of RC Structures 1)"
+        const levels = ["Level 0", "Level 1", "Level 2", "Level 3", "Level 4"];
+        
+        // المواد المحددة بدقة لليفل 2 الترم الأول
+        const subjectsData = {
+            "Level 2-الترم الأول": [
+                "التقارير الفنية (Technical Reports)",
+                "تحليل الإنشاءات (Structural Analysis)",
+                "ميكانيكا الموائع (Fluid Mechanics)",
+                "خرسانة مسلحة (Reinforced Concrete)",
+                "مساحة هندسية (Engineering Surveying)",
+                "إدارة المشروعات (Project Management)"
+            ]
+        };
+
+        const engineeringCourses = [
+            "Microsoft Word",
+            "Microsoft Excel",
+            "Microsoft PowerPoint",
+            "اللغة الإنجليزية (English)",
+            "المكتب الفني (Technical Office)",
+            "التنفيذ بالموقع (Site Execution)"
         ];
 
-        let currentSubject = "";
-        let currentCategory = "";
-
+        let selectedLevel = "";
+        let selectedTerm = "";
+        let currentItemName = "";
+        let currentMode = ""; 
         const myPhoneNumber = "201032773739"; // استبدل الأصفار برقم واتساب الخاص بك
 
-        // بناء قائمة المواد تلقائياً
-        function initSubjects() {
+        function initLevels() {
+            const grid = document.getElementById('levels-grid');
+            grid.innerHTML = '';
+            levels.forEach(lvl => {
+                const div = document.createElement('div');
+                div.className = 'grid-item';
+                div.innerText = lvl;
+                div.onclick = () => chooseLevel(lvl);
+                grid.appendChild(div);
+            });
+        }
+
+        function initCourses() {
+            const grid = document.getElementById('courses-grid');
+            grid.innerHTML = '';
+            engineeringCourses.forEach(crs => {
+                const div = document.createElement('div');
+                div.className = 'grid-item';
+                div.innerText = crs;
+                div.onclick = () => chooseCourse(crs);
+                grid.appendChild(div);
+            });
+        }
+
+        function selectMainCategory(mode) {
+            currentMode = mode;
+            document.getElementById('main-screen').classList.add('hidden');
+            if (mode === 'academic') {
+                document.getElementById('level-screen').classList.remove('hidden');
+                initLevels();
+            } else {
+                document.getElementById('courses-screen').classList.remove('hidden');
+                initCourses();
+            }
+        }
+
+        function chooseLevel(lvl) {
+            selectedLevel = lvl;
+            document.getElementById('selected-level-title').innerText = `المستوى: ${lvl}`;
+            document.getElementById('level-screen').classList.add('hidden');
+            document.getElementById('term-screen').classList.remove('hidden');
+        }
+
+        function selectTerm(term) {
+            selectedTerm = term;
+            document.getElementById('selected-path-title').innerText = `${selectedLevel} - ${term}`;
+            document.getElementById('term-screen').classList.add('hidden');
+            document.getElementById('subjects-screen').classList.remove('hidden');
+            
             const grid = document.getElementById('subjects-grid');
             grid.innerHTML = '';
-            subjects.forEach(sub => {
+            
+            const key = `${selectedLevel}-${term}`;
+            const list = subjectsData[key] || ["محتوى مواد هذا الترم سيضاف قريباً"];
+            
+            list.forEach(sub => {
                 const div = document.createElement('div');
                 div.className = 'grid-item';
                 div.innerText = sub;
@@ -369,36 +516,65 @@
             });
         }
 
-        function chooseSubject(subjectName) {
-            currentSubject = subjectName;
-            document.getElementById('selected-subject-title').innerText = `المادة: ${subjectName}`;
+        function chooseSubject(subName) {
+            currentItemName = subName;
+            document.getElementById('selected-item-title').innerText = `المادة: ${subName}`;
             document.getElementById('subjects-screen').classList.add('hidden');
             document.getElementById('categories-screen').classList.remove('hidden');
         }
 
-        function backToSubjects() {
+        function chooseCourse(courseName) {
+            currentItemName = courseName;
+            document.getElementById('course-header-title').innerText = `الكورس: ${courseName}`;
+            document.getElementById('course-name-text').innerText = courseName;
+            document.getElementById('courses-screen').classList.add('hidden');
+            document.getElementById('course-content-screen').classList.remove('hidden');
+        }
+
+        function backToMain() {
+            document.getElementById('level-screen').classList.add('hidden');
+            document.getElementById('courses-screen').classList.add('hidden');
+            document.getElementById('main-screen').classList.remove('hidden');
+        }
+
+        function backToLevels() {
+            document.getElementById('term-screen').classList.add('hidden');
+            document.getElementById('level-screen').classList.remove('hidden');
+        }
+
+        function backToTerms() {
+            document.getElementById('subjects-screen').classList.add('hidden');
+            document.getElementById('term-screen').classList.remove('hidden');
+        }
+
+        function backToSubjectsScreen() {
             document.getElementById('categories-screen').classList.add('hidden');
             document.getElementById('subjects-screen').classList.remove('hidden');
         }
 
-        function selectCategory(categoryKey) {
-            currentCategory = categoryKey;
+        function backToCoursesScreen() {
+            document.getElementById('course-content-screen').classList.add('hidden');
+            document.getElementById('courses-screen').classList.remove('hidden');
+        }
+
+        function openContent(categoryKey) {
             document.getElementById('categories-screen').classList.add('hidden');
             document.getElementById('content-screen').classList.remove('hidden');
 
             const titles = {
                 'lectures': '📖 المحاضرات والشروحات',
+                'youtube': '📺 شروحات اليوتيوب',
                 'quizzes': '⚡ الكويزات التفاعلية',
                 'exams': '📋 الامتحانات القديمة',
                 'sheets': '📝 حلول الشيتات'
             };
 
-            document.getElementById('content-header-title').innerText = `${currentSubject} - ${titles[categoryKey]}`;
+            document.getElementById('content-header-title').innerText = `${currentItemName} - ${titles[categoryKey]}`;
             
-            // محتوى تجريبي مؤقت لكل قسم (يمكنك تخصيصه لاحقاً)
             document.getElementById('content-body').innerHTML = `
-                <div style="background: var(--bg-color); border: 1px solid var(--border); padding: 15px; border-radius: 12px; margin-top: 10px;">
-                    <p>محتويات وملفات قسم <strong>${titles[categoryKey]}</strong> لمادة <strong>${currentSubject}</strong> ستتوفر هنا قريباً.</p>
+                <div style="background: var(--bg-color); border: 1px solid var(--border); padding: 20px; border-radius: 12px;">
+                    <p style="margin-bottom: 10px;">الملفات والفيديوهات الخاصة بقسم <strong>${titles[categoryKey]}</strong>:</p>
+                    <a href="#" target="_blank" style="display:inline-block; background:var(--primary); color:#fff; padding:10px 15px; border-radius:8px; text-decoration:none; font-weight:700;">تحميل الملف / مشاهدة الشرح 📁</a>
                 </div>
             `;
         }
@@ -441,15 +617,15 @@
                 return;
             }
 
-            const message = `⚠️ رسالة من منصة 𝐄𝐥𝐙𝐨𝐳:%0A👤 الاسم: ${name}%0A📝 المحتوى: ${issue}`;
+            const now = new Date();
+            const timeString = now.toLocaleString('ar-EG');
+
+            const message = `*⚠️ رسالة دعم جديدة من منصة 𝐄𝐥𝐙𝐨𝐳*%0A*👤 اسم الطالب:* ${name}%0A*📝 الشكوى / الاستفسار:* ${issue}%0A*⏱️ التاريخ والوقت:* ${timeString}`;
             const whatsappUrl = `https://wa.me/${myPhoneNumber}?text=${message}`;
             
             window.open(whatsappUrl, '_blank');
             closeSupportModal();
         }
-
-        // تشغيل تحميل المواد عند فتح الصفحة
-        window.onload = initSubjects;
     </script>
 </body>
 </html>
